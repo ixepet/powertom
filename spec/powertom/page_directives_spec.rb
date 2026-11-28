@@ -203,12 +203,12 @@ RSpec.describe PowerTom, ".render 页级指令" do
       yaml_like = File.join(@tmp_root, "data.yml")
       File.write(yaml_like, "scenarios: []")
       expect { PowerTom.render(template_path, data: yaml_like) }
-        .to raise_error(PowerTom::InvalidTemplateError, /\.toml/)
+        .to raise_error(PowerTom::DataError, /\.toml/)
     end
 
     it "数据文件不存在时报错" do
       expect { PowerTom.render(template_path, data: File.join(@tmp_root, "nope.toml")) }
-        .to raise_error(PowerTom::InvalidTemplateError, /data file not found/)
+        .to raise_error(PowerTom::DataError, /data file not found/)
     end
   end
 

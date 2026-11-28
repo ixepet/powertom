@@ -360,6 +360,7 @@ argument still performs syntax and structure checks, but skips field reconciliat
 | `PowerTom::MissingDataError` | A tag or directive points at a field that does not exist (strict mode). |
 | `PowerTom::TemplateSyntaxError` | Invalid tag, misplaced directive, broken table block. |
 | `PowerTom::InvalidTemplateError` | The file is not a readable `.pptx`. |
+| `PowerTom::DataError` | The data file is missing, not `.toml`, or failed to parse (0.9.3+; previously `InvalidTemplateError`). |
 
 Messages include the slide number, shape name (or table cell) and tag, so both engineers and
 designers can locate the problem without reading the code.

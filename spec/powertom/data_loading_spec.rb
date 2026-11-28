@@ -67,17 +67,17 @@ RSpec.describe PowerTom::DataLoading do
   it "非 .toml 文件明确报错" do
     path = write_toml("data.yml", "title: x")
     expect { described_class.coerce(path) }
-      .to raise_error(PowerTom::InvalidTemplateError, /\.toml/)
+      .to raise_error(PowerTom::DataError, /\.toml/)
   end
 
   it "数据文件不存在时报错" do
     expect { described_class.coerce(File.join(@dir, "nope.toml")) }
-      .to raise_error(PowerTom::InvalidTemplateError, /data file not found/)
+      .to raise_error(PowerTom::DataError, /data file not found/)
   end
 
-  it "TOML 语法错误包装为 InvalidTemplateError" do
+  it "TOML 语法错误包装为 DataError" do
     path = write_toml("bad.toml", "title = [unclosed\n")
     expect { described_class.coerce(path) }
-      .to raise_error(PowerTom::InvalidTemplateError, /failed to parse/)
+      .to raise_error(PowerTom::DataError, /failed to parse/)
   end
 end

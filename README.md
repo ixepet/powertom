@@ -322,6 +322,7 @@ are the stable contract:
 | Loop variable outside a loop | `PowerTom::TemplateSyntaxError` — `@index` on a header row or a page without a loop is a template bug, not missing data |
 | Aggregate misuse | `PowerTom::MissingDataError` when the array is missing or an item's field is not numeric |
 | Not a valid pptx | `PowerTom::InvalidTemplateError` |
+| Data file missing, not `.toml`, or unparseable | `PowerTom::DataError` (0.9.3+; was `InvalidTemplateError`) |
 | Asset resolver failure | `PowerTom::Error` when the resolver returns `nil` or an unsupported value |
 | Missing `#each` path | Always raises — pages are never silently dropped |
 | Placeholder without a field name | `PowerTom::Error` — `powertom:chart:` with nothing after the colon is a template bug |

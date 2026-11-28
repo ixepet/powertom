@@ -6,7 +6,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
-## [0.9.2] - 2026-11-24
+### Changed
+
+- `PowerTom::DataLoading` now raises the new `PowerTom::DataError` (a
+  `PowerTom::Error` subclass, CLI exit codes unchanged) for a missing,
+  non-`.toml` or unparseable data file, instead of misusing
+  `InvalidTemplateError`. Code that rescued `InvalidTemplateError` for data
+  files should rescue `DataError` (or just `PowerTom::Error`).
+- `PathResolver` rejects negative array indices explicitly; previously a
+  programmatic `arr[-1]` silently returned the last element.
 
 ### Fixed
 
@@ -39,6 +47,8 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 - Docs: `docs/usage.md` §11 documents the 10-minute Rails integration
   checklist (no generator/railtie by design); `docs/project-design.md` §11
   marks the resolved open questions.
+
+## [0.9.2] - 2026-11-24
 
 ### Added
 
