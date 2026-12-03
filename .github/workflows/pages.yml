@@ -42,7 +42,7 @@ jobs:
           printf -- '---\nlayout: page\ntitle: Changelog\n---\n\n' > docs/changelog.md
           cat CHANGELOG.md >> docs/changelog.md
 
-      - name: Build site with Jekyll (source: docs/)
+      - name: "Build site with Jekyll (source: docs/)"
         run: |
           cd docs
           JEKYLL_NO_BUNDLER_REQUIRE=true jekyll build --destination ../_site
