@@ -43,7 +43,9 @@ module PowerTom
     end
 
     def fetch_index(current, index, _path)
-      unless current.is_a?(Array) && index < current.size
+      # 必须显式拒绝负数:Ruby 的 arr[-1] 会静默取尾元素而不是报错,
+      # 模板语法 [\d+] 挡不住编程式调用
+      unless current.is_a?(Array) && index >= 0 && index < current.size
         raise MissingDataError,
               "index [#{index}] is out of bounds or the value is not an array"
       end

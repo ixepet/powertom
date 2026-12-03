@@ -14,15 +14,15 @@ module PowerTom
       return data unless data.is_a?(String)
 
       unless data.end_with?(".toml")
-        raise InvalidTemplateError,
+        raise DataError,
               "data file #{data} is not .toml: the built-in loader only supports .toml; " \
               "load JSON/YAML yourself and pass a Hash"
       end
-      raise InvalidTemplateError, "data file not found: #{data}" unless File.file?(data)
+      raise DataError, "data file not found: #{data}" unless File.file?(data)
 
       normalize_dates(Tomlrb.load_file(data))
     rescue Tomlrb::ParseError => e
-      raise InvalidTemplateError, "failed to parse TOML data file (#{data}): #{e.message}"
+      raise DataError, "failed to parse TOML data file (#{data}): #{e.message}"
     end
 
     # tomlrb 把 TOML 日期时间解析成自己的 Tomlrb::LocalDate / LocalTime /

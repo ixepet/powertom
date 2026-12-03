@@ -14,6 +14,10 @@ module PowerTom
   # ruby_pptx 打不开文件 / 不是合法 pptx
   class InvalidTemplateError < Error; end
 
+  # 数据文件不可读或解析失败(0.9.3 起独立于 InvalidTemplateError:
+  # 数据文件不是模板,语义分开;仍是 PowerTom::Error 子类,CLI 退出码不变)
+  class DataError < Error; end
+
   # 全局配置(0.7.0):图片等外部资源的解析钩子。
   # resolver.call(ref, context) 返回路径 String 或 {data:, extension:}
   class Configuration
